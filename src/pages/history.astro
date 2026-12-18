@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import RichSegments from '../components/RichSegments.astro';
+import historyData from '../data/history.json';
+
+const totalEvents = historyData.length;
+const totalTalks = historyData.reduce((sum, ev) => sum + ev.talks.length, 0);
+const totalSlides = historyData.reduce(
+  (sum, ev) => sum + ev.talks.filter((t) => t.titleSegments.some((s) => 'href' in s)).length,
+  0,
+);
+const totalVideos = historyData.reduce(
+  (sum, ev) => sum + ev.talks.filter((t) => t.videoSegments.some((s) => 'href' in s)).length,
+  0,
+);
+
+const yearCounts = new Map<number, number>();
+for (const ev of historyData) {
+  if (ev.year) {
+    yearCounts.set(ev.year, (yearCounts.get(ev.year) ?? 0) + 1);
+  }
+}
+const years = Array.from(yearCounts.entries()).sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout
+  title="これまでの開催履歴"
+  description="JaSST nano のこれまでの全開催履歴（vol.1〜最新回）。発表タイトル、LT資料リンク、登壇者、公開許可をいただいたアーカイブ動画を検索・閲覧できます。"
+>
+  <PageHero
+    eyebrow="ARCHIVE"
+    title="これまでの開催履歴"
+    lead="公開許可をいただいている動画の視聴が可能です。タイトル・登壇者名・開催年などで絞り込んで探せます。"
+  >
+    <!-- Summary stats pills -->
+    <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500">累計開催数</div>
+        <div class="mt-0.5 text-2xl font-extrabold text-slate-900">
+          {totalEvents}<span class="ml-0.5 text-sm font-semibold text-slate-500">回</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500">累計発表数</div>
+        <div class="mt-0.5 text-2xl font-extrabold text-teal-700">
+          {totalTalks}<span class="ml-0.5 text-sm font-semibold text-slate-500">件</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500">LT資料リンク</div>
+        <div class="mt-0.5 text-2xl font-extrabold text-sky-700">
+          {totalSlides}<span class="ml-0.5 text-sm font-semibold text-slate-500">件</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500">アーカイブ動画</div>
+        <div class="mt-0.5 text-2xl font-extrabold text-rose-600">
+          {totalVideos}<span class="ml-0.5 text-sm font-semibold text-slate-500">本</span>
+        </div>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
+    <!-- Interactive Search & Filter Controls -->
+    <div class="nano-card sticky top-[68px] z-20 rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center">
+        <div class="relative flex-1">
+          <svg
+            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="history-search"
+            type="search"
+            placeholder="キーワード検索（例：AI、探索的テスト、自動化、登壇者名、vol.58…）"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pr-4 pl-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-teal-400 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 select-none hover:border-rose-300 hover:bg-rose-50/40">
+            <input id="filter-video" type="checkbox" class="h-3.5 w-3.5 rounded accent-rose-600" />
+            <span>動画ありのみ</span>
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 select-none hover:border-sky-300 hover:bg-sky-50/40">
+            <input id="filter-slide" type="checkbox" class="h-3.5 w-3.5 rounded accent-sky-600" />
+            <span>資料ありのみ</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Year Filter Pills + Match Counter -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="開催年で絞り込む">
+          <button
+            type="button"
+            data-year="all"
+            class="year-pill rounded-full bg-teal-600 px-3 py-1 text-xs font-bold text-white transition"
+          >
+            すべて ({totalEvents})
+          </button>
+          {years.map(([year, count]) => (
+            <button
+              type="button"
+              data-year={String(year)}
+              class="year-pill rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700"
+            >
+              {year}年 ({count})
+            </button>
+          ))}
+        </div>
+
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <span id="history-count">全 {totalEvents} 回・{totalTalks} 件を表示中</span>
+          <button
+            id="history-reset"
+            type="button"
+            class="hidden rounded-md px-2 py-0.5 font-semibold text-teal-700 underline decoration-teal-300 hover:bg-teal-50"
+          >
+            リセット
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty Filter Result Notice -->
+    <div
+      id="history-empty"
+      class="nano-card mt-8 hidden rounded-3xl p-10 text-center"
+    >
+      <p class="text-base font-bold text-slate-800">条件に一致する発表が見つかりませんでした。</p>
+      <p class="mt-1 text-sm text-slate-500">検索キーワードや絞り込み条件を変えてお試しください。</p>
+      <button
+        id="history-empty-reset"
+        type="button"
+        class="mt-4 inline-flex items-center rounded-full bg-teal-600 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700"
+      >
+        条件をクリアする
+      </button>
+    </div>
+
+    <!-- All 58 Events List -->
+    <div id="history-list" class="mt-8 space-y-6">
+      {historyData.map((ev) => (
+        <article
+          id={`vol-${ev.vol}`}
+          data-event-card
+          data-year={String(ev.year ?? '')}
+          data-vol={`vol.${ev.vol} ${ev.date} ${ev.heading}`.toLowerCase()}
+          class="nano-card overflow-hidden rounded-3xl"
+        >
+          <!-- Event Card Header -->
+          <div class="flex flex-col justify-between gap-3 border-b border-slate-200/80 bg-gradient-to-r from-slate-50/90 via-white to-teal-50/35 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center rounded-xl bg-teal-600 px-3 py-1 text-xs font-extrabold tracking-wide text-white shadow-2xs">
+                  vol.{ev.vol}
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900">
+                  {ev.heading}
+                </h2>
+              </div>
+              {ev.summary && (
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                  {ev.summary}
+                </p>
+              )}
+            </div>
+
+            {ev.connpassUrl && (
+              <a
+                href={ev.connpassUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-teal-200 bg-white px-3.5 py-1.5 text-xs font-bold text-teal-700 shadow-2xs transition hover:border-teal-400 hover:bg-teal-50 sm:self-center"
+              >
+                <span>connpassイベント</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            )}
+          </div>
+
+          <!-- Responsive Talks Table / Cards -->
+          <div class="divide-y divide-slate-100">
+            <!-- Desktop column header -->
+            <div class="hidden grid-cols-12 gap-4 bg-slate-50/60 px-6 py-2.5 text-[11px] font-bold tracking-wider text-slate-400 md:grid">
+              <div class="col-span-1">#</div>
+              <div class="col-span-6">発表タイトル（リンク：LT資料）</div>
+              <div class="col-span-3">お名前</div>
+              <div class="col-span-2">アーカイブ動画</div>
+            </div>
+
+            {ev.talks.map((talk) => {
+              const hasVideo = talk.videoSegments.some((s) => 'href' in s);
+              const hasSlide = talk.titleSegments.some((s) => 'href' in s);
+              const searchBlob = `${ev.heading} vol.${ev.vol} ${ev.date} ${talk.title} ${talk.speaker} ${talk.video}`.toLowerCase();
+
+              return (
+                <div
+                  data-talk-row
+                  data-search={searchBlob}
+                  data-has-video={hasVideo ? '1' : '0'}
+                  data-has-slide={hasSlide ? '1' : '0'}
+                  class="grid grid-cols-1 gap-2.5 px-5 py-4 transition-colors hover:bg-teal-50/20 sm:px-6 md:grid-cols-12 md:items-center md:gap-4"
+                >
+                  <div class="flex items-center gap-2 md:col-span-1">
+                    <span class="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-slate-100 px-1.5 text-xs font-bold text-slate-600">
+                      {talk.number || '-'}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400 md:hidden">発表</span>
+                  </div>
+
+                  <div class="text-sm md:col-span-6">
+                    <RichSegments segments={talk.titleSegments} variant="title" />
+                  </div>
+
+                  <div class="flex items-center gap-1.5 md:col-span-3">
+                    <span class="text-[11px] font-semibold text-slate-400 md:hidden">登壇者:</span>
+                    <RichSegments segments={talk.speakerSegments} variant="speaker" />
+                  </div>
+
+                  <div class="md:col-span-2">
+                    {talk.videoSegments.length > 0 ? (
+                      <RichSegments segments={talk.videoSegments} variant="video" />
+                    ) : (
+                      <span class="text-xs text-slate-300">—</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <!-- Optional Community Reports / Tweet Summaries (preserved from vol.1-vol.22) -->
+          {ev.reports && ev.reports.length > 0 && (
+            <div class="border-t border-slate-100 bg-slate-50/70 px-5 py-3.5 sm:px-6">
+              <div class="flex flex-col gap-1.5 text-xs text-slate-600">
+                {ev.reports.map((rep) =>
+                  rep.type === 'heading' ? (
+                    <div class="mt-1 font-bold text-slate-700 first:mt-0">
+                      <RichSegments segments={rep.segments} variant="report" />
+                    </div>
+                  ) : (
+                    <div class="flex items-start gap-2 pl-2">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400"></span>
+                      <RichSegments segments={rep.segments} variant="report" />
+                    </div>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const searchInput = document.getElementById('history-search') as HTMLInputElement | null;
+    const videoCheck = document.getElementById('filter-video') as HTMLInputElement | null;
+    const slideCheck = document.getElementById('filter-slide') as HTMLInputElement | null;
+    const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.year-pill'));
+    const countLabel = document.getElementById('history-count');
+    const resetBtn = document.getElementById('history-reset');
+    const emptyResetBtn = document.getElementById('history-empty-reset');
+    const emptyBox = document.getElementById('history-empty');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-event-card]'));
+
+    let selectedYear = 'all';
+
+    function updateYearButtonStyles() {
+      for (const btn of yearButtons) {
+        const active = btn.dataset.year === selectedYear;
+        btn.className = active
+          ? 'year-pill rounded-full bg-teal-600 px-3 py-1 text-xs font-bold text-white transition'
+          : 'year-pill rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-teal-300 hover:text-teal-700';
+      }
+    }
+
+    function applyFilters() {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      const requireVideo = Boolean(videoCheck?.checked);
+      const requireSlide = Boolean(slideCheck?.checked);
+
+      let visibleEvents = 0;
+      let visibleTalks = 0;
+
+      for (const card of cards) {
+        const yearMatch = selectedYear === 'all' || card.dataset.year === selectedYear;
+        const rows = Array.from(card.querySelectorAll<HTMLElement>('[data-talk-row]'));
+        let cardVisibleTalks = 0;
+
+        for (const row of rows) {
+          const textOk = !q || (row.dataset.search ?? '').includes(q);
+          const videoOk = !requireVideo || row.dataset.hasVideo === '1';
+          const slideOk = !requireSlide || row.dataset.hasSlide === '1';
+          const showRow = yearMatch && textOk && videoOk && slideOk;
+          row.classList.toggle('hidden', !showRow);
+          if (showRow) cardVisibleTalks += 1;
+        }
+
+        const showCard = yearMatch && cardVisibleTalks > 0;
+        card.classList.toggle('hidden', !showCard);
+        if (showCard) {
+          visibleEvents += 1;
+          visibleTalks += cardVisibleTalks;
+        }
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `${visibleEvents} 回・${visibleTalks} 件を表示中`;
+      }
+
+      const isFiltered = selectedYear !== 'all' || q !== '' || requireVideo || requireSlide;
+      resetBtn?.classList.toggle('hidden', !isFiltered);
+      emptyBox?.classList.toggle('hidden', visibleEvents > 0);
+    }
+
+    function resetAll() {
+      selectedYear = 'all';
+      if (searchInput) searchInput.value = '';
+      if (videoCheck) videoCheck.checked = false;
+      if (slideCheck) slideCheck.checked = false;
+      updateYearButtonStyles();
+      applyFilters();
+    }
+
+    for (const btn of yearButtons) {
+      btn.addEventListener('click', () => {
+        selectedYear = btn.dataset.year ?? 'all';
+        updateYearButtonStyles();
+        applyFilters();
+      });
+    }
+
+    searchInput?.addEventListener('input', applyFilters);
+    videoCheck?.addEventListener('change', applyFilters);
+    slideCheck?.addEventListener('change', applyFilters);
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
+  </script>
+</BaseLayout>

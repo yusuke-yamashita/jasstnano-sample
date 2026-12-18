@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { ORGANIZERS_1ST_LEGEND, ORGANIZERS_2ND, type Organizer } from '../data/site';
+
+const avatarPalette = [
+  'bg-teal-100 text-teal-800 ring-teal-200',
+  'bg-sky-100 text-sky-800 ring-sky-200',
+  'bg-amber-100 text-amber-900 ring-amber-200',
+  'bg-lime-100 text-lime-800 ring-lime-200',
+  'bg-pink-100 text-pink-800 ring-pink-200',
+  'bg-violet-100 text-violet-800 ring-violet-200',
+];
+
+function getInitial(name: string): string {
+  const trimmed = name.trim();
+  return trimmed.slice(0, 1);
+}
+
+function getPalette(index: number): string {
+  return avatarPalette[index % avatarPalette.length];
+}
+---
+
+<BaseLayout
+  title="JaSST nanoお世話係"
+  description="JaSST nano の運営を支える「お世話係」（2ndシーズンおよび1stシーズン Legend）のメンバー一覧と連絡先です。"
+>
+  <PageHero
+    eyebrow="ORGANIZERS"
+    title="JaSST nanoお世話係"
+    lead="JaSST nano の運営をサポートしているお世話係メンバーです。質問や希望、意見、アイデアなどはお気軽に誰かまでお声がけください。"
+  >
+    <div class="mt-6 flex flex-wrap gap-2">
+      <a
+        href="#season-2"
+        class="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-white px-4 py-1.5 text-xs font-bold text-teal-700 shadow-2xs transition hover:bg-teal-50"
+      >
+        <span>2ndシーズン</span>
+        <span class="rounded-full bg-teal-50 px-1.5 py-0.5 text-[10px]">{ORGANIZERS_2ND.length}名</span>
+      </a>
+      <a
+        href="#season-1"
+        class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white px-4 py-1.5 text-xs font-bold text-amber-800 shadow-2xs transition hover:bg-amber-50"
+      >
+        <span>1stシーズン（Legend）</span>
+        <span class="rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px]">{ORGANIZERS_1ST_LEGEND.length}名</span>
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
+    <!-- 2ndシーズン -->
+    <div id="season-2" class="scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center rounded-full bg-teal-600 px-3 py-1 text-xs font-extrabold text-white">
+            CURRENT
+          </span>
+          <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">
+            2ndシーズン
+          </h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">
+          氏名（ニックネーム） / 所属 / 公開連絡先（{ORGANIZERS_2ND.length}名）
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ORGANIZERS_2ND.map((member: Organizer, idx: number) => (
+          <article class="nano-card nano-card-hover flex flex-col justify-between rounded-2xl p-5">
+            <div class="flex items-start gap-3.5">
+              <div
+                class:list={[
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-base font-extrabold ring-1',
+                  getPalette(idx),
+                ]}
+                aria-hidden="true"
+              >
+                {getInitial(member.name)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-bold leading-snug text-slate-900">
+                  {member.name}
+                </h3>
+                {member.affiliation ? (
+                  <p class="mt-1 inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    {member.affiliation}
+                  </p>
+                ) : (
+                  <p class="mt-1 text-xs text-slate-400">JaSST nano お世話係</p>
+                )}
+              </div>
+            </div>
+
+            {member.contactUrl && member.contactLabel && (
+              <div class="mt-4 border-t border-slate-100 pt-3">
+                <a
+                  href={member.contactUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/70 px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+                >
+                  {member.contactType === 'note' ? (
+                    <span class="font-extrabold text-emerald-700">note</span>
+                  ) : (
+                    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  )}
+                  <span>{member.contactLabel}</span>
+                  <span aria-hidden="true" class="text-slate-400">↗</span>
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- 1stシーズン（Legend） -->
+    <div id="season-1" class="mt-16 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900 ring-1 ring-amber-300/80">
+            LEGEND
+          </span>
+          <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">
+            1stシーズン（Legend）
+          </h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">
+          氏名（ニックネーム） / 所属 / 公開連絡先（{ORGANIZERS_1ST_LEGEND.length}名）
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ORGANIZERS_1ST_LEGEND.map((member: Organizer, idx: number) => (
+          <article class="nano-card flex flex-col justify-between rounded-2xl bg-slate-50/35 p-5">
+            <div class="flex items-start gap-3.5">
+              <div
+                class:list={[
+                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ring-1',
+                  getPalette(idx + 2),
+                ]}
+                aria-hidden="true"
+              >
+                {getInitial(member.name)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-bold leading-snug text-slate-900">
+                  {member.name}
+                </h3>
+                {member.affiliation && (
+                  <p class="mt-1 inline-flex items-center rounded-md bg-white px-2 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200/80">
+                    {member.affiliation}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div class="mt-4 border-t border-slate-100 pt-3">
+              {member.contactUrl && member.contactLabel ? (
+                <a
+                  href={member.contactUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+                >
+                  {member.contactType === 'note' ? (
+                    <span class="font-extrabold text-emerald-700">note</span>
+                  ) : (
+                    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  )}
+                  <span>{member.contactLabel}</span>
+                  <span aria-hidden="true" class="text-slate-400">↗</span>
+                </a>
+              ) : (
+                <span class="text-xs text-slate-400">公開連絡先なし</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

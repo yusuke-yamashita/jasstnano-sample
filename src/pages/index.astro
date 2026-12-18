@@ -1,0 +1,403 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import historyData from '../data/history.json';
+import RichSegments from '../components/RichSegments.astro';
+
+const totalEvents = historyData.length;
+const totalTalks = historyData.reduce((sum, ev) => sum + ev.talks.length, 0);
+const totalVideos = historyData.reduce(
+  (sum, ev) => sum + ev.talks.filter((t) => t.videoSegments.some((s) => 'href' in s)).length,
+  0,
+);
+const latestEvents = historyData.slice(0, 2);
+---
+
+<BaseLayout title="JaSST nano" description={SITE.description}>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-teal-50/70 via-sky-50/30 to-white">
+    <div class="bg-nano-grid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true"></div>
+    <!-- Soft joyful pastel glows echoing the JaSST nano prism blocks -->
+    <div
+      class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute top-10 right-0 h-96 w-96 rounded-full bg-teal-200/30 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-pink-200/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <!-- Hero Left Copy -->
+        <div class="min-w-0 lg:col-span-7">
+          <div class="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-teal-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-teal-800 shadow-2xs sm:rounded-full">
+            <span class="flex h-2 w-2 shrink-0 rounded-full bg-teal-500"></span>
+            <span>毎月 第3火曜日 19:30〜20:30</span>
+            <span class="hidden text-slate-300 sm:inline">|</span>
+            <span>オンライン開催</span>
+            <span class="hidden text-slate-300 sm:inline">|</span>
+            <span>事前審査なし</span>
+          </div>
+
+          <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.15]">
+            <span class="text-slate-900">JaSST </span>
+            <span class="bg-gradient-to-r from-teal-600 via-sky-600 to-indigo-600 bg-clip-text text-transparent">nano</span>
+          </h1>
+
+          <p class="mt-4 text-lg font-bold leading-relaxed text-slate-700 sm:text-xl">
+            {SITE.tagline}
+          </p>
+
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+            「こんな気軽でもJaSSTなの！？」をテーマに、ソフトウェアのテスト・QA・品質に関することを、5分から60分まで話したい人が話したいだけ話せるコミュニティイベントです。
+          </p>
+
+          <!-- Original Announcement Callout -->
+          <div class="mt-6 inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-3 text-sm font-semibold text-rose-700 shadow-2xs">
+            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-500 text-[11px] font-bold text-white">
+              !
+            </span>
+            <span>発表申し込みがwikiからconnpassに変わりました！</span>
+          </div>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={SITE.connpassUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-teal-600/20 transition hover:bg-teal-700 hover:shadow-lg hover:shadow-teal-600/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 sm:text-base"
+            >
+              <span>connpass で発表・参加申込</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </a>
+
+            <a
+              href="/flow/"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 shadow-2xs transition hover:border-teal-300 hover:bg-teal-50/60 hover:text-teal-800 sm:text-base"
+            >
+              <span>申込〜発表までのフロー</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right: Connpass Card + Quick Stats Bento -->
+        <div class="min-w-0 lg:col-span-5">
+          <div class="nano-card overflow-hidden rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
+                発表・参加申込サイトはこちら
+              </span>
+              <div class="flex shrink-0 items-center gap-1" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-lime-500"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-teal-500"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-pink-500"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-violet-500"></span>
+              </div>
+            </div>
+
+            <a
+              href={SITE.connpassUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group mt-4 flex items-center justify-between gap-2.5 rounded-2xl border border-teal-200/90 bg-gradient-to-r from-teal-50/80 to-sky-50/70 p-3.5 transition hover:border-teal-400 hover:from-teal-50 hover:to-sky-100/80"
+            >
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-semibold text-slate-500">connpass グループページ</div>
+                <div class="mt-0.5 break-all text-sm font-extrabold tracking-tight text-teal-700 group-hover:text-teal-800 sm:text-[15px]">
+                  https://jasst-nano.connpass.com/
+                </div>
+              </div>
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white transition group-hover:translate-x-0.5 group-hover:bg-teal-700">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </a>
+
+            <!-- 4 At-a-glance highlight tiles -->
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="min-w-0 rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5">
+                <div class="text-xs font-semibold text-slate-500">開催スケジュール</div>
+                <div class="mt-1 text-base font-extrabold text-slate-900">毎月 第3火曜</div>
+                <div class="mt-0.5 text-xs text-slate-500">19:30〜20:30・オンライン</div>
+              </div>
+              <div class="min-w-0 rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5">
+                <div class="text-xs font-semibold text-slate-500">持ち時間</div>
+                <div class="mt-1 text-base font-extrabold text-slate-900">5分 〜 60分</div>
+                <div class="mt-0.5 text-xs text-slate-500">好きな時間で申込OK</div>
+              </div>
+              <a
+                href="/history/"
+                class="group min-w-0 rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 transition hover:border-teal-200 hover:bg-teal-50/40"
+              >
+                <div class="text-xs font-semibold text-slate-500">これまでの実績</div>
+                <div class="mt-1 text-base font-extrabold text-teal-700">
+                  全{totalEvents}回・{totalTalks}登壇
+                </div>
+                <div class="mt-0.5 text-xs text-slate-500 group-hover:text-teal-700">
+                  公開動画 {totalVideos}本 →
+                </div>
+              </a>
+              <a
+                href="/qa/"
+                class="group min-w-0 rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 transition hover:border-teal-200 hover:bg-teal-50/40"
+              >
+                <div class="text-xs font-semibold text-slate-500">事前レビュー</div>
+                <div class="mt-1 text-base font-extrabold text-slate-900">なし・仮題OK</div>
+                <div class="mt-0.5 text-xs text-slate-500 group-hover:text-teal-700">
+                  発表者向けQ&Aを見る →
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: JaSST nano ホーム (Verbatim Intro Content) -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
+          ABOUT
+        </span>
+        <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          JaSST nano ホーム
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-500">
+          レベルや質を気にせず、ソフトウェアテストや品質について楽しく語れる場をめざしています。
+        </p>
+
+        <!-- Quick Navigation Cards -->
+        <div class="mt-6 space-y-2.5">
+          <a
+            href="/flow/"
+            class="nano-card nano-card-hover flex items-center justify-between rounded-2xl p-4"
+          >
+            <div>
+              <div class="text-sm font-bold text-slate-900">発表してみたい方へ</div>
+              <div class="mt-0.5 text-xs text-slate-500">申込から当日のTeams登壇までの流れ</div>
+            </div>
+            <span class="text-teal-600 font-bold">→</span>
+          </a>
+          <a
+            href="/qa/"
+            class="nano-card nano-card-hover flex items-center justify-between rounded-2xl p-4"
+          >
+            <div>
+              <div class="text-sm font-bold text-slate-900">よくある質問（Q&A）</div>
+              <div class="mt-0.5 text-xs text-slate-500">仮タイトル・時間・発表順・動画公開など</div>
+            </div>
+            <span class="text-teal-600 font-bold">→</span>
+          </a>
+          <a
+            href="/organizers/"
+            class="nano-card nano-card-hover flex items-center justify-between rounded-2xl p-4"
+          >
+            <div>
+              <div class="text-sm font-bold text-slate-900">JaSST nanoお世話係</div>
+              <div class="mt-0.5 text-xs text-slate-500">2ndシーズン・1stシーズン（Legend）メンバー</div>
+            </div>
+            <span class="text-teal-600 font-bold">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="nano-card rounded-3xl p-6 sm:p-9">
+          <div class="space-y-5 text-base leading-[1.9] text-slate-700">
+            <p>
+              JaSST（ソフトウェアテストシンポジウム）は東京を始めいくつかの地域で発表を募集していますが、なんだか審査もあるみたいだし、ちょっとハードルが高いという声を耳にします。そこで、誰でも気軽にトークできる小さな小さなJaSSTを始めてみることにしました。
+            </p>
+            <p>
+              名前は「JaSST nano」です。「こんな気軽でもJaSSTなの！？」という意味合いで名付けました。
+            </p>
+            <p>
+              1ヶ月に1度、第3火曜日の19:30から1時間、オンラインで開催します。テーマはソフトウェアのテストやQA、品質に関することなら何でも構いません。レベルとか質とか関係ありません。話したい人が話したいだけ話す、という趣旨です。
+              <br />
+              発表したい人は5分から60分まで好きな時間で申し込んでください。
+            </p>
+            <div class="rounded-2xl border border-amber-200/80 bg-amber-50/70 px-5 py-4 text-sm leading-relaxed text-amber-950">
+              ツールベンダや第三者検証会社など商売っ気のある方は、申し込みの前に
+              <a
+                href="#technically-valuable"
+                class="font-bold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-950"
+              >
+                「技術的に価値ある内容」
+              </a>
+              をお読みください。
+            </div>
+            <p>
+              詳細はおいおい決めていきます。こんなのはどう、というアイデアがあればぜひぜひ教えてくださいね。 (^_^)
+            </p>
+            <p>
+              質問や希望、意見、アイデアなどは気軽に
+              <a
+                href="/organizers/"
+                class="font-semibold text-teal-700 underline decoration-teal-300 underline-offset-2 hover:text-teal-900"
+              >
+                JaSSTnano/実行委員会
+              </a>
+              の誰かまで。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Sessions Preview -->
+  <section class="border-y border-slate-200/80 bg-slate-50/70 py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700 ring-1 ring-sky-200/70">
+            RECENT SESSIONS
+          </span>
+          <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            最近の開催ハイライト
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-600">
+            実際にどんなテーマで発表されているか覗いてみましょう。公開許可をいただいている動画も視聴できます。
+          </p>
+        </div>
+        <a
+          href="/history/"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-2xs transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+        >
+          <span>全{totalEvents}回の開催履歴を見る</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        {latestEvents.map((ev) => (
+          <article class="nano-card flex flex-col rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center rounded-xl bg-teal-600 px-3 py-1 text-xs font-extrabold text-white">
+                  vol.{ev.vol}
+                </span>
+                <time class="text-sm font-bold text-slate-700">{ev.date}</time>
+              </div>
+              {ev.connpassUrl && (
+                <a
+                  href={ev.connpassUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900"
+                >
+                  connpass ↗
+                </a>
+              )}
+            </div>
+
+            <ul class="mt-4 flex-1 divide-y divide-slate-100">
+              {ev.talks.map((talk) => (
+                <li class="py-3 first:pt-0 last:pb-0">
+                  <div class="flex items-start gap-3">
+                    <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-slate-100 text-[11px] font-bold text-slate-600">
+                      {talk.number}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-sm">
+                        <RichSegments segments={talk.titleSegments} variant="title" />
+                      </div>
+                      <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <RichSegments segments={talk.speakerSegments} variant="speaker" />
+                        {talk.videoSegments.length > 0 && (
+                          <RichSegments segments={talk.videoSegments} variant="video" />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 技術的に価値ある内容 (Verbatim Guidelines) -->
+  <section id="technically-valuable" class="mx-auto max-w-6xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div class="nano-card overflow-hidden rounded-3xl">
+      <div class="border-b border-slate-200/80 bg-gradient-to-r from-amber-50/70 via-white to-teal-50/50 px-6 py-7 sm:px-10">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-bold text-amber-800">
+          GUIDELINES FOR SPEAKERS &amp; VENDORS
+        </span>
+        <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          技術的に価値ある内容
+        </h2>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-teal-800 ring-1 ring-teal-200/80">
+            ✓ 内部構造・ツールチェーン構築TIPS・方法論の技術的詳細は大歓迎
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-rose-700 ring-1 ring-rose-200/80">
+            × 単なる製品・サービスの紹介のみの営業セッション
+          </span>
+        </div>
+      </div>
+
+      <div class="px-6 py-8 sm:px-10 sm:py-10">
+        <div class="max-w-3xl space-y-5 text-base leading-[1.9] text-slate-700">
+          <p>
+            JaSSTnanoは「ソフトウェアのテストやQA、品質に関すること」について「話したい人が話したいだけ話す」というのが趣旨です。
+          </p>
+          <p>
+            なので、テストツールベンダの方や第三者検証会社の方が登壇されるのは全く問題ありません。
+          </p>
+          <p>
+            「レベルとか質とか関係ありません」が、発表や講演は技術的な内容が含まれているのが通常です。恋愛に例えるなど、トーンや方向性が技術っぽくなくても、技術的な内容が含まれていれば全く問題ありません。例えばテストツールの内部構造やツールチェーンの構築のTIPS、自社テストサービスの技術的な強みや方法論の技術的詳細なども大歓迎です。
+          </p>
+          <p>
+            しかし単なる製品やサービスの紹介に終始するようなものは、JaSSTnanoの意図しているものではありません。その場合は、有償でスポンサーになって紹介するのが（JaSST以外のイベントでも）一般的です。
+          </p>
+          <p>
+            また東京を始めとしたJaSST全体の傾向として、有償スポンサーからの紹介セッションであっても技術的に価値のある内容がかなり含まれており、単なる製品やサービスの紹介というのは稀になってきています。
+          </p>
+          <p>
+            それは、単なる製品やサービスの紹介には聴衆が皆飽き飽きしているからだと思われます。Twitterなどでの聴衆の反応を見ていると、単なる製品やサービスの紹介のセッションに対してはかなり辛辣なコメントがなされることが多いと感じています。
+          </p>
+          <p>
+            そのため、各スポンサーの皆さんは工夫をこらして、技術的に価値のある内容を主にして聴衆に一生懸命聴いてもらいつつ、押しつけ感や無理のない形で自社の製品やサービスを印象づけようか、と苦慮されておられるようです。
+          </p>
+          <p>
+            特にJaSSTnanoではスポンサーセッションがありませんので、聴衆は技術的に価値ある内容が含まれていることを強く期待していると思われます。
+          </p>
+          <p>これはお世話係も同様です。</p>
+          <p>
+            したがって、御社が技術的に価値ある内容が含まれておらず単なる製品やサービスの紹介で登壇した場合には、かなり辛辣なコメントがなされる可能性が高く（お世話係からもそうしたコメントがなされる可能性があります）、せっかく登壇しても逆効果になると予想されます。
+          </p>
+          <p>
+            また「フリーライダー」のように自分たちの便益のみを指向する振る舞いをされる方々はコミュニティ活動に参加する資格に乏しいと判断され、「出禁」にされる可能性があります。
+          </p>
+          <p>
+            ですので、もし単なる製品やサービスの紹介を望むのであれば、nano以外の他のJaSSTに正規のスポンサーとして有償で参画するのが、こうしたコミュニティ活動で多くの方に支持され応援され、顧客獲得につながりやすいかな、と感じています。
+          </p>
+          <p class="rounded-2xl border border-teal-200/80 bg-teal-50/60 px-5 py-4 font-semibold text-teal-900">
+            JaSSTnanoでは、御社もしくは御社エンジニア、非エンジニアの皆さんからの「技術的に価値ある」講演をお待ちしております。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

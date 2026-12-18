@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const copyTemplateText = `(1)発表者名（ハンドルネームOK）：
+(2)発表内容：
+(3)発表時間目安（5〜60分）：
+(4)動画公開可否（公開OK/公開NG/終わってから考える）：
+(5)連絡先(Xの名前やメールアドレスなど)：`;
+---
+
+<BaseLayout
+  title="発表申込～発表までのフロー"
+  description="JaSST nano で発表するための申込手順から、当日のTeamsでの登壇方法・事前準備までをわかりやすくご案内します。"
+>
+  <PageHero
+    eyebrow="HOW TO SPEAK"
+    title="発表申込～発表までのフロー"
+    lead="connpass からの申し込みから当日のオンライン発表まで、シンプルな5ステップで完了します。"
+  >
+    <!-- Verbatim viewer callout -->
+    <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-sky-200 bg-white/95 p-4 shadow-2xs sm:flex-row sm:items-center sm:px-5">
+      <div class="flex items-start gap-3">
+        <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">
+          i
+        </span>
+        <p class="text-sm font-semibold text-slate-700">
+          ※視聴参加希望の方はconnpassから「一般参加者」でお申し込みください。
+        </p>
+      </div>
+      <a
+        href={SITE.connpassUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-teal-700"
+      >
+        <span>connpassへ進む</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6 lg:px-8">
+    <!-- 5-Step Vertical Timeline -->
+    <ol class="relative space-y-6 before:absolute before:top-6 before:bottom-6 before:left-5 before:w-0.5 before:bg-gradient-to-b before:from-teal-400 before:via-sky-300 before:to-violet-300 sm:before:left-6">
+      <!-- Step 1 -->
+      <li class="relative pl-14 sm:pl-16">
+        <span class="absolute top-5 left-0 flex h-10 w-10 items-center justify-center rounded-2xl bg-teal-600 text-sm font-extrabold text-white shadow-sm shadow-teal-600/25 sm:h-12 sm:w-12 sm:text-base">
+          1
+        </span>
+        <div class="nano-card rounded-3xl p-6">
+          <div class="text-xs font-bold tracking-wider text-teal-600 uppercase">STEP 1・参加登録</div>
+          <h2 class="mt-1 text-lg font-bold text-slate-900">
+            connpassのイベントページから「発表者」で申し込んでください。
+          </h2>
+          <div class="mt-3">
+            <a
+              href={SITE.connpassUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-3.5 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100"
+            >
+              <span>https://jasst-nano.connpass.com/</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="relative pl-14 sm:pl-16">
+        <span class="absolute top-5 left-0 flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-600 text-sm font-extrabold text-white shadow-sm shadow-sky-600/25 sm:h-12 sm:w-12 sm:text-base">
+          2
+        </span>
+        <div class="nano-card rounded-3xl p-6">
+          <div class="text-xs font-bold tracking-wider text-sky-600 uppercase">STEP 2・発表内容のご連絡</div>
+          <h2 class="mt-1 text-lg font-bold text-slate-900">
+            connpassの「イベントへのお問い合わせ」から、発表内容をご連絡ください。
+          </h2>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50/90 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">【記載していただきたい内容】</div>
+              <button
+                type="button"
+                id="copy-template-btn"
+                data-template={copyTemplateText}
+                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition hover:border-teal-400 hover:bg-teal-50 hover:text-teal-800"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copy-template-label">テンプレートをコピー</span>
+              </button>
+            </div>
+
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex h-5 w-6 shrink-0 items-center justify-center rounded bg-sky-100 text-xs font-bold text-sky-800">(1)</span>
+                <span>発表者名（ハンドルネームOK）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex h-5 w-6 shrink-0 items-center justify-center rounded bg-sky-100 text-xs font-bold text-sky-800">(2)</span>
+                <span>発表内容</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex h-5 w-6 shrink-0 items-center justify-center rounded bg-sky-100 text-xs font-bold text-sky-800">(3)</span>
+                <span>発表時間目安（5〜60分）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex h-5 w-6 shrink-0 items-center justify-center rounded bg-sky-100 text-xs font-bold text-sky-800">(4)</span>
+                <span>動画公開可否（公開OK/公開NG/終わってから考える）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex h-5 w-6 shrink-0 items-center justify-center rounded bg-sky-100 text-xs font-bold text-sky-800">(5)</span>
+                <span>連絡先(Xの名前やメールアドレスなど)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="relative pl-14 sm:pl-16">
+        <span class="absolute top-5 left-0 flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-500 text-sm font-extrabold text-white shadow-sm shadow-indigo-500/25 sm:h-12 sm:w-12 sm:text-base">
+          3
+        </span>
+        <div class="nano-card rounded-3xl p-6">
+          <div class="text-xs font-bold tracking-wider text-indigo-600 uppercase">STEP 3・掲載内容の確認</div>
+          <h2 class="mt-1 text-lg font-bold text-slate-900">
+            お申込みから数日内にはconnpassページに申込み内容が掲載されます。掲載内容が間違いないかご確認ください。
+          </h2>
+          <p class="mt-2 text-sm text-slate-600">
+            （お申込み内容に問題がなければ、特にこちらからご連絡はいたしません）
+          </p>
+        </div>
+      </li>
+
+      <!-- Step 4 -->
+      <li class="relative pl-14 sm:pl-16">
+        <span class="absolute top-5 left-0 flex h-10 w-10 items-center justify-center rounded-2xl bg-pink-500 text-sm font-extrabold text-white shadow-sm shadow-pink-500/25 sm:h-12 sm:w-12 sm:text-base">
+          4
+        </span>
+        <div class="nano-card rounded-3xl p-6">
+          <div class="text-xs font-bold tracking-wider text-pink-600 uppercase">STEP 4・イベント前日</div>
+          <h2 class="mt-1 text-lg font-bold text-slate-900">
+            イベント前日には、connpassイベントページにTeamsのURLが掲載されます。
+          </h2>
+        </div>
+      </li>
+
+      <!-- Step 5 -->
+      <li class="relative pl-14 sm:pl-16">
+        <span class="absolute top-5 left-0 flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-600 text-sm font-extrabold text-white shadow-sm shadow-violet-600/25 sm:h-12 sm:w-12 sm:text-base">
+          5
+        </span>
+        <div class="nano-card rounded-3xl p-6">
+          <div class="text-xs font-bold tracking-wider text-violet-600 uppercase">STEP 5・イベント当日</div>
+          <h2 class="mt-1 text-lg font-bold text-slate-900">
+            イベント当日の19：10頃にTeamsをオープンします。ログインして、下記ご対応ください。
+          </h2>
+
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500"></span>
+              <span>イベント開始時に司会よりお声がけいたしますので、発表者はそのときに「挙手」をお願いします。パネリスト権限を付与いたします。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500"></span>
+              <span>ホストが「パネリストに昇格」操作を行いますので、承諾してください。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500"></span>
+              <span>19：30開始までの時間で、画面投影や音声のテストを行えます。ご希望の方はお声掛けください。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500"></span>
+              <span>発表順にお呼びいたしますので、呼ばれたら画面を投影して発表を開始してください。</span>
+            </li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+
+    <!-- ★発表者の方へのお願い★ -->
+    <div class="mt-12 overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/40 p-6 shadow-xs sm:p-8">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-amber-400 text-sm font-extrabold text-amber-950">
+          ★
+        </span>
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 sm:text-xl">
+            ★発表者の方へのお願い★
+          </h2>
+          <p class="text-xs font-medium text-amber-900/80 sm:text-sm">
+            （円滑な進行のためにすこしのお願いです）
+          </p>
+        </div>
+      </div>
+
+      <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <li class="flex items-start gap-3">
+          <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-800">✓</span>
+          <span>事前にTeamsにて資料共有、カメラ・音声onの確認をお願いします。</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-800">✓</span>
+          <span>たまにプレゼンテーションソフトでの画面共有がうまくいかない場合があるようなので、念のためpdfなどご準備ください。</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-800">✓</span>
+          <span>発表者モードの設定などご確認ください。</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-800">✓</span>
+          <span>発表時、可能な方はカメラONにてお願いします。</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bottom Helpful Links -->
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+      <div class="text-sm text-slate-600">
+        発表内容や時間・キャンセルなどについて疑問がある方は、Q&amp;Aもご覧ください。
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a
+          href="/qa/"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-teal-300 hover:text-teal-700"
+        >
+          発表者向け Q&amp;A を見る →
+        </a>
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-teal-300 hover:text-teal-700"
+        >
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById('copy-template-btn') as HTMLButtonElement | null;
+    const label = document.getElementById('copy-template-label');
+
+    btn?.addEventListener('click', async () => {
+      const tpl = btn.dataset.template ?? '';
+      try {
+        await navigator.clipboard.writeText(tpl);
+        if (label) {
+          label.textContent = 'コピーしました！';
+          setTimeout(() => {
+            label.textContent = 'テンプレートをコピー';
+          }, 2200);
+        }
+      } catch {
+        if (label) {
+          label.textContent = 'コピーに失敗しました';
+        }
+      }
+    });
+  </script>
+</BaseLayout>
