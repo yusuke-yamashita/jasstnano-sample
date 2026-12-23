@@ -1,9 +1,17 @@
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "jasstnano-sample",
-  "compatibility_date": "2026-12-18",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-23",
+  "preview_urls": false,
+  "vars": {
+    "BASIC_AUTH_USER": "jasstnano"
+  },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "observability": {
     "enabled": true,
